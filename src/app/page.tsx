@@ -1,42 +1,43 @@
 "use client";
 import { useState } from "react";
+import Header from "@/components/Header";
+import TaskList from "@/components/TaskList";
+import ChatInput from "@/components/ChatInput";
+
+export type Task = {
+  id: number;
+  text: string;
+  completed: boolean;
+  createdAt: string;
+}
 
 export default function Home() {
-  const [task, setTask] = useState("");
+
+  const [task , setTask] = useState("");
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  const handleAddTask = () => {
+    if(task.trim() === "") return;
+    setTasks([...tasks, { id: Date.now(), text: task, completed: false, createdAt: new Date().toISOString() }]);
+    setTask("");
+  }
+
+  const handleDeleteTask = (id: number) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  }
 
   return (
-   <main className="min-h-screen bg-[#222227] text-white flex flex-col p-4">
+    <main className="h-screen overflow-hidden bg-[#333337]  flex flex-col p-4 text-white">
 
-      <h1 className="text-3xl font-bold">
-
-        QuickOps AI
-
-      </h1>
-
-      
-
-        <div className="flex-1 overflow-y-auto p-4">
-          messages/tasks
-        </div>
-
-        <div className="flex gap-2 p-4 sticky bottom-0 ">
-
-          <input
-            type="text"
-            value={task}
-            onChange={(e) => setTask(e.target.value)}
-            placeholder="Enter task..."
-            className="flex-1 p-3 rounded-lg bg-[#333337] border border-white/30 outline-none"
-          />
-
-          <button className="bg-white text-black px-4 rounded-4xl font-bold">
-            Send
-          </button>
-
-        </div>
-
-      
-
+    <Header />
+    <TaskList  
+      tasks={tasks}
+      handleDeleteTask={handleDeleteTask} 
+      />
+    <ChatInput 
+      task={task} 
+      setTask={setTask} 
+      handleAddTask={handleAddTask} />
 
     </main>
   );
