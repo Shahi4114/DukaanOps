@@ -36,4 +36,23 @@ body {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
   }
+
+  /* Animation for new tasks */
+  @keyframes fadeInCard {
+  from {
+    opacity: 0.75;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  }
+
+  .animate-in {
+    animation: fadeInCard 220ms ease-out;
+  }
+
 }
+
